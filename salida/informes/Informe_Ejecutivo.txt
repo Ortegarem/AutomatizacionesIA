@@ -1,0 +1,30 @@
+
+INFORME EJECUTIVO DE FACTURACIÓN
+
+Cantidad de facturas analizadas:
+3
+
+Facturación total:
+$27,714,387
+
+Promedio por factura:
+$9,238,129
+
+Cliente principal:
+CLINICA CUMI SAS
+
+Valor de la mayor factura:
+$22,887,659
+
+Participación del cliente principal:
+82.58%
+
+CONCLUSIONES
+
+1. La organización registró una facturación total de $27,714,387.
+
+2. El cliente con mayor participación fue CLINICA CUMI SAS.
+
+3. Este cliente representa el 82.58% de la facturación total.
+
+4. Se recomienda monitorear la concentración de ingresos para reducir riesgos comerciales.

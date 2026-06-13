@@ -1,0 +1,22 @@
+
+ANÁLISIS AUTOMÁTICO DE VENTAS
+
+Ventas totales: $1,000,000
+
+Promedio por venta: $200,000
+
+Cliente con mayor compra:
+Ana
+
+Valor:
+$320,000
+
+CONCLUSIONES
+
+1. El volumen total de ventas fue satisfactorio.
+
+2. El cliente con mayor participación fue Ana.
+
+3. Se recomienda fortalecer estrategias comerciales con este cliente.
+
+4. Es conveniente revisar patrones similares para identificar nuevas oportunidades.
