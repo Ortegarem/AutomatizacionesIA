@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+venv/
+.env
+
+# Logs
+logs/*.log
+
+# Archivos generados
+salida/dashboard/*
+salida/informes/*
+salida/excel/*
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
