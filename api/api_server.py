@@ -17,7 +17,30 @@ app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-ARCHIVO_EXCEL = r"C:\AutomatizacionesIA\salida\excel\facturas_consolidadas_v2.xlsx"
+BASE_DIR = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
+ARCHIVO_EXCEL = os.path.join(
+    BASE_DIR,
+    "salida",
+    "excel",
+    "facturas_consolidadas_v2.xlsx"
+)
+ARCHIVO_PDF = os.path.join(
+    BASE_DIR,
+    "salida",
+    "informes",
+    "Informe_IA.pdf"
+)
+
+ARCHIVO_LOG = os.path.join(
+    BASE_DIR,
+    "logs",
+    "sistema.log"
+)
 
 # ==================================================
 # INICIO
@@ -290,6 +313,61 @@ def logs():
         return jsonify({
             "error": str(e)
         }), 500
+        
+# ==================================================
+# GRÁFICOS
+# ==================================================
+@app.route("/datos-graficos")
+def datos_graficos():
+
+    try:
+
+        df = pd.read_excel(ARCHIVO_EXCEL)
+
+        resumen = (
+            df.groupby("Cliente")["Total"]
+            .sum()
+            .reset_index()
+        )
+
+        return jsonify({
+
+            "clientes":
+                resumen["Cliente"].tolist(),
+
+            "totales":
+                resumen["Total"].tolist()
+
+        })
+
+    except Exception as e:
+
+        return jsonify({
+            "error": str(e)
+        }), 500
+        
+# ==================================================
+# TABLAS
+# ==================================================
+@app.route("/tabla-facturas")
+def tabla_facturas():
+
+    try:
+
+        df = pd.read_excel(ARCHIVO_EXCEL)
+
+        return jsonify(
+            df.to_dict(
+                orient="records"
+            )
+        )
+
+    except Exception as e:
+
+        return jsonify({
+            "error": str(e)
+        }), 500
+        
 
 # ==================================================
 # MAIN

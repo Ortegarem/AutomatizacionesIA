@@ -1,0 +1,18 @@
+services:
+
+  automatizacionesia:
+
+    build: .
+
+    container_name: automatizacionesia
+
+    ports:
+      - "5000:5000"
+
+    restart: unless-stopped
+
+    volumes:
+      - ./salida:/app/salida
+      - ./logs:/app/logs
+      - ./entrada:/app/entrada
+      
