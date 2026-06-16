@@ -1,11 +1,15 @@
-__pycache__/
+__pycache__
 *.pyc
+*.pyo
+*.pyd
 
-.git/
-.vscode/
-venv/
+.git
+.vscode
 
-logs/
+logs/*.log
 
-salida/dashboard/
-salida/informes/
+salida/dashboard
+salida/informes
+
+venv
+.env

@@ -7,6 +7,19 @@ from flask import (
 import pandas as pd
 import os
 import subprocess
+import sys
+import os
+
+BASE_DIR = os.path.dirname(
+    os.path.dirname(
+        os.path.abspath(__file__)
+    )
+)
+
+sys.path.append(BASE_DIR)
+
+print("BASE_DIR =", BASE_DIR)
+print("PATH =", sys.path)
 
 
 app = Flask(__name__)
@@ -367,7 +380,32 @@ def tabla_facturas():
         return jsonify({
             "error": str(e)
         }), 500
-        
+
+# ==================================================
+# OLLAMA IA
+# ==================================================        
+@app.route("/ia")
+def ia():
+
+    try:
+
+        from modulos.ollama_local import consultar_ia
+
+        respuesta = consultar_ia(
+            "Explica la importancia de la automatización empresarial."
+        )
+
+        return jsonify({
+            "respuesta": respuesta
+        })
+
+    except Exception as e:
+
+        return jsonify({
+            "error": str(e)
+        }), 500
+
+     
 
 # ==================================================
 # MAIN
